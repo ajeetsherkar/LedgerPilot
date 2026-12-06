@@ -455,6 +455,30 @@ These values are taken directly from the committed frozen evaluation artifact.
 
 ---
 
+
+## Throughput Benchmark
+
+LedgerPilot's in-memory reconciliation pipeline was benchmarked at three
+input sizes. Each size was measured across three runs, with the median
+execution time reported.
+
+| Records | Median execution time | Throughput |
+|---:|---:|---:|
+| 250 | 0.016148 seconds | 15,482.07 records/second |
+| 500 | 0.037093 seconds | 13,479.63 records/second |
+| 1,000 | 0.095201 seconds | 10,504.06 records/second |
+
+**Benchmark scope:** `generate_dataset -> reconcile_all` (in-memory pipeline).
+
+These measurements represent reconciliation pipeline throughput. They are
+not API request throughput, database throughput, or end-to-end production
+performance measurements.
+
+The recorded benchmark results are available in
+`evaluation/results/throughput_benchmark.json`.
+
+---
+
 # 11. Decision States
 
 LedgerPilot uses controlled decision states:
